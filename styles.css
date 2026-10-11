@@ -1,0 +1,10 @@
+/* Injected into shopping pages. Your design playground: make the satire look sharp. */
+.actual-price-mess {
+  margin-left: 6px;
+  padding: 2px 6px;
+  font-size: 0.85em;
+  font-weight: 700;
+  color: #fff;
+  background: #c1121f;
+  border-radius: 4px;
+}

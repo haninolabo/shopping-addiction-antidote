@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "nothing worse than a broke addict",
+  "version": "0.1.0",
+  "description": "statements about shopping, addiction and lack of self",
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.amazon.co.jp/*", "*://*.oliveyoung.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ]
+}
