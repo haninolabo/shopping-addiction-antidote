@@ -104,3 +104,16 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
     replacePrices(currentWage);
   }
 });
+
+// Step 8: prices that load later (carousels, scrolling). Watch the page for new elements.
+// Amazon changes the page hundreds of times in a burst, so we wait until it is quiet for 200ms and run once (debounce).
+// MDN: https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver
+// MDN: https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout
+let debounceTimer;
+const observer = new MutationObserver(() => {
+  clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(() => {
+    replacePrices(currentWage);
+  }, 200);
+});
+observer.observe(document.body, {childList: true, subtree: true});
