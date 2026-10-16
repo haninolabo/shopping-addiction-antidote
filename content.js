@@ -44,8 +44,18 @@ function priceToHours(price, wage) {
   } else {
     minuteText = "minutes"
   }
-  return `you have to work for ${roundedHour} ${hourText} and ${roundedMinute} ${minuteText} to be able to afford this!`
+  // The Figma design highlights the numbers and underlines the units, so the message is now small HTML pieces.
+  // Safe to use as HTML: it only contains numbers and words we wrote, never text from the page.
+  return `<span class="msg-lead">It costs you</span>
+    <span class="msg-group"><span class="msg-num msg-num-hours">${roundedHour}</span><span class="msg-unit">${hourText}</span></span>
+    <span>&amp;</span>
+    <span class="msg-group"><span class="msg-num msg-num-minutes">${roundedMinute}</span><span class="msg-unit">${minuteText}</span></span>
+    <span class="msg-tail">of labor!</span>`
 }
+
+// Prices inside these boxes are small, so they get the short version of the message (just "2 hours & 50 minutes").
+// Add more selectors here, separated by commas, when you find other small boxes.
+const COMPACT_SELECTOR = ".dimension-values-carousel";
 
 // Step 5: show the result next to the price.
 // MDN: https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement
@@ -53,9 +63,19 @@ function priceToHours(price, wage) {
 // - change its style: https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style
 // - add a CSS class in styles.css and toggle it: https://developer.mozilla.org/en-US/docs/Web/API/Element/classList
 function showActualPrice (priceElement, message) {
+  // Two boxes like the Figma frame: a yellow outer one and a white inner one that holds the text.
+  // MDN: https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML
   const newDiv = document.createElement("div");
-  newDiv.textContent = message;
+  const body = document.createElement("div");
+  body.classList.add("actual-price-body");
+  body.innerHTML = message;
+  newDiv.append(body);
   newDiv.classList.add("actual-price-mess");
+  // closest() walks up from the price and returns the first parent that matches, or null.
+  // MDN: https://developer.mozilla.org/en-US/docs/Web/API/Element/closest
+  if (priceElement.closest(COMPACT_SELECTOR)) {
+    newDiv.classList.add("actual-price-mess--compact");
+  }
   priceElement.after(newDiv);
   priceElement.style.display = "none";
 }

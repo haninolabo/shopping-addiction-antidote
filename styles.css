@@ -1,10 +1,100 @@
-/* Injected into shopping pages. Your design playground: make the satire look sharp. */
+/* Injected into shopping pages. Synced from the Figma message frame ("Frame 100"). */
+
+/* The font lives in the extension, so the page needs the extension's own address.
+   Docs: https://developer.chrome.com/docs/extensions/reference/manifest/web-accessible-resources */
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("chrome-extension://__MSG_@@extension_id__/fonts/InstrumentSerif-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
 .actual-price-mess {
-  margin-left: 6px;
-  padding: 2px 6px;
-  font-size: 0.85em;
-  font-weight: 700;
-  color: #fff;
-  background: #c1121f;
-  border-radius: 4px;
+  --msg-size: clamp(16px, 2vw, 28px); /* 28px at 1400px wide and up, shrinks with the window */
+  --msg-ink: #1a1d19;
+  --msg-border: #676372;
+  --msg-pink: #fd6eed;
+  --msg-cyan: #47e0ff;
+  box-sizing: border-box;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 8px 0;
+  padding: 10px;
+  background: #fbfe54;
+  border: 1px solid var(--msg-border);
+}
+
+.actual-price-body {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.14em;
+  padding: 0.6em 0.54em;
+  background: #ffffff;
+  border: 1px solid var(--msg-border);
+  color: var(--msg-ink);
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: var(--msg-size);
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.actual-price-body span {
+  white-space: nowrap;
+}
+
+.msg-group {
+  display: flex;
+  align-items: center;
+  gap: 0.14em;
+}
+
+.msg-num {
+  padding: 0.07em;
+}
+
+.msg-num-hours {
+  background: var(--msg-pink);
+}
+
+.msg-num-minutes {
+  background: var(--msg-cyan);
+}
+
+.msg-unit {
+  text-decoration: underline;
+  text-decoration-skip-ink: auto;
+  text-underline-position: from-font;
+}
+
+/* Short version for small boxes (Figma "Frame 107"): the same two boxes, but tiny. 14px text, thin 0.6px borders, no lead-in or ending. */
+.actual-price-mess--compact {
+  --msg-size: 14px;
+  /* 4px of space under each one so two stacked prices do not touch. !important in case Amazon's own CSS zeroes the margin. */
+  margin: 0 0 4px !important;
+  padding: 4px;
+  border-width: 0.6px;
+}
+
+.actual-price-mess--compact .actual-price-body {
+  gap: 2px 4px;
+  padding: 3px 2px;
+  border-width: 0.6px;
+}
+
+.actual-price-mess--compact .msg-group {
+  gap: 0.286em;
+}
+
+.actual-price-mess--compact .msg-num {
+  padding: 0.143em;
+}
+
+.actual-price-mess--compact .msg-lead,
+.actual-price-mess--compact .msg-tail {
+  display: none;
 }

@@ -13,5 +13,11 @@
       "js": ["content.js"],
       "css": ["styles.css"]
     }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["fonts/InstrumentSerif-latin.woff2"],
+      "matches": ["*://*.amazon.co.jp/*", "*://*.oliveyoung.com/*"]
+    }
   ]
 }
