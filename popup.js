@@ -21,3 +21,13 @@ saveButton.addEventListener("click", async() => {
 });
 
 // Step 2 (Friday): when the popup opens, show the saved wage in the input.
+
+
+async function showSavedWage() {
+  const {wage} = await chrome.storage.sync.get("wage");
+  if (wage) {
+    wageInput.value = wage;
+  }
+}
+
+showSavedWage();
