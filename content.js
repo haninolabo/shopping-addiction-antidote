@@ -2,6 +2,7 @@
 // Runs on every page matched in manifest.json.
 
 const DEFAULT_WAGE = 1000;
+let currentWage = DEFAULT_WAGE;
 
 // Step 1 (Thursday): prove the script runs.
 console.log("[shopping-addiction-antidote] content script loaded");
@@ -62,19 +63,44 @@ function showActualPrice (priceElement, message) {
 // Step 6 (Friday): read the wage the user saved in the popup. This is async.
 // MDN: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Asynchronous_JavaScript
 async function getWage() {
-  // TODO: chrome.storage.sync.get(...)
-  return DEFAULT_WAGE;
+  const {wage} = await chrome.storage.sync.get("wage");
+  if (wage) {
+    return wage
+  } else {
+    return DEFAULT_WAGE;
+  }
 }
 
-async function main() {
-  const wage = await getWage();
+function replacePrices(wage) {
   const priceElements = findPriceElements();
   for (let p = 0; p < priceElements.length; p++) {
-    console.log(priceElements.length);
+    if (priceElements[p].dataset.conversionDone === "true") {continue; }
     const price = parsePrice(priceElements[p].textContent);
     if (price === null) {continue; }
     const message = priceToHours(price, wage);
     showActualPrice(priceElements[p], message);
+    priceElements[p].dataset.conversionDone = "true";
   }
 }
+
+async function main() {
+  currentWage = await getWage();
+  replacePrices(currentWage);
+}
 main();
+
+// Step 7: update the page when the wage is saved in the popup, without a reload.
+// Remove the old badges first, otherwise every price gets a second one.
+// MDN: https://developer.mozilla.org/en-US/docs/Web/API/Element/remove
+// Docs: https://developer.chrome.com/docs/extensions/reference/api/storage#event-onChanged
+chrome.storage.onChanged.addListener((changes, areaName) => {
+  if (areaName === "sync" && changes.wage) {
+    document.querySelectorAll(".actual-price-mess").forEach((badge) => badge.remove());
+    currentWage = changes.wage.newValue;
+    const priceElements = findPriceElements();
+    for (let p = 0; p < priceElements.length; p++) {
+      delete priceElements[p].dataset.conversionDone
+    }
+    replacePrices(currentWage);
+  }
+});
