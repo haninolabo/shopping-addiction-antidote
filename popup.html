@@ -6,11 +6,28 @@
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
-    <h1>Your hourly wage</h1>
-    <label for="wage">Your hourly wage in JPY</label>
-    <input id="wage" type="number" min="0" step="50" placeholder="1000" />
-    <button id="save">Save</button>
-    <p id="status"></p>
+    <main class="dialog">
+      <h1 class="visually-hidden">Your hourly wage after tax</h1>
+      <div class="collage" aria-hidden="true">
+        <span class="bubble bubble-w">W</span>
+        <span class="bubble bubble-a">A</span>
+        <span class="bubble bubble-g">G</span>
+        <span class="bubble bubble-e">E</span>
+        <span class="pill pill-your">your</span>
+        <span class="pill pill-hourly">hourly</span>
+        <span class="pill pill-after">after</span>
+        <span class="pill pill-tax">tax</span>
+      </div>
+      <div class="field">
+        <label for="wage" class="visually-hidden">Your hourly wage in yen</label>
+        <div class="input-box">
+          <input id="wage" type="text" inputmode="numeric" placeholder="0" />
+          <span class="prefix" aria-hidden="true">¥</span>
+        </div>
+        <p id="status" class="helper" aria-live="polite"></p>
+      </div>
+      <button id="save">Save</button>
+    </main>
     <script src="popup.js"></script>
   </body>
 </html>

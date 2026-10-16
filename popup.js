@@ -3,6 +3,7 @@
 const wageInput = document.querySelector("#wage");
 const saveButton = document.querySelector("#save");
 const status = document.querySelector("#status");
+const inputBox = document.querySelector(".input-box");
 
 // Step 1 (Friday): EVENT. When the Save button is clicked, read the input and save it.
 // MDN: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Events
@@ -11,12 +12,18 @@ saveButton.addEventListener("click", async() => {
   // then chrome.storage.sync.set({ wage: ... }) and show a message in `status`.
   // Docs: https://developer.chrome.com/docs/extensions/reference/api/storage
   const wage = Number(wageInput.value);
-  if (wage > 0) {
+  // The error look from Figma is a CSS class we turn on and off.
+  // MDN: https://developer.mozilla.org/en-US/docs/Web/API/Element/classList
+  const isValid = wage > 0;
+  status.classList.toggle("is-warning", !isValid);
+  inputBox.classList.toggle("is-error", !isValid);
+  saveButton.classList.toggle("is-error", !isValid);
+  if (isValid) {
     await chrome.storage.sync.set({wage});
-    status.textContent = "saved";
-    
+    status.textContent = "Your wage has been successfully saved!";
+
   } else {
-    status.textContent = "i don't think you can afford anything here";
+    status.textContent = "I don't think you can afford anything here.";
   }
 });
 

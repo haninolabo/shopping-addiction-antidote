@@ -1,35 +1,234 @@
+/* Synced from the Figma "shopping-addiction-antidote" frame (Dialog, Input field, Button, Helper text). Updated Oct 14. */
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("fonts/InstrumentSans-latin.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("fonts/InstrumentSerif-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --general-background: #ffffff;
+  --white-hover: rgba(249, 249, 249, 0.92);
+  --foreground: #676372;
+  --foreground-muted: #cbcdcb;
+  --border: #676372;
+  --primary: #fbfe54;
+  --primary-hover: #f9fa75;
+  --primary-disable: #e1e401;
+  --accent: #d2d3ff;
+  --accent-foreground: #333333;
+  --warning-foreground: #e19404;
+  --focus-ring: rgba(210, 211, 255, 0.6);
+  --focus-ring-error: #fcd2d1;
+  --radius-none: 0;
+  --ring: 0 0 4px 6px;
+  --font-general: "Instrument Sans", system-ui, sans-serif;
+  --font-stylish: "Instrument Serif", Georgia, serif;
+}
+
 body {
-  width: 220px;
-  padding: 16px;
-  font-family: system-ui, sans-serif;
+  width: 360px;
+  margin: 0;
+  background: var(--general-background);
+  font-family: var(--font-general);
+  color: var(--foreground);
 }
 
-h1 {
-  margin: 0 0 12px;
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Dialog */
+.dialog {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 15.5px;
+  border: 0.4px solid var(--border);
+  border-radius: var(--radius-none);
+  background: var(--general-background);
+}
+
+/* Collage title: each piece is centered on its Figma frame, then rotated. */
+.collage {
+  position: relative;
+  width: 280.9px;
+  height: 78.4px;
+}
+
+.collage span {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  color: var(--accent-foreground);
+  transform: translate(-50%, -50%) rotate(var(--rotate, 0deg)) skewX(var(--skew, 0deg));
+}
+
+.bubble {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, #ffffff 0, var(--accent) 19.7px);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  line-height: 1;
+}
+
+.pill {
+  padding: 2px 6px 3px;
+  border: 1px solid var(--accent);
+  border-radius: 200px;
+  background: var(--general-background);
   font-size: 16px;
+  letter-spacing: -0.32px;
+  line-height: 1;
+  white-space: nowrap;
 }
 
-label {
-  display: block;
-  margin-bottom: 4px;
-  font-size: 12px;
+.bubble-w { left: 89.58px;  top: 25.63px; --rotate: -20deg; }
+.bubble-a { left: 122.18px; top: 52.21px; --rotate: 22.84deg; }
+.bubble-g { left: 159.65px; top: 29.68px; --rotate: -25.46deg; }
+.bubble-e { left: 197.93px; top: 46.96px; --rotate: 35.99deg; }
+.pill-your   { left: 24.92px;  top: 22.49px; --rotate: 13.21deg;  --skew: 0.51deg; }
+.pill-hourly { left: 42.37px;  top: 50.53px; --rotate: -18.66deg; --skew: 0.51deg; }
+.pill-after  { left: 237.94px; top: 21.12px; --rotate: -11.75deg; --skew: 0.51deg; }
+.pill-tax    { left: 260.03px; top: 47.75px; --rotate: 15.88deg;  --skew: 0.51deg; }
+
+/* Input field */
+.field {
+  align-self: stretch;
+}
+
+.input-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 24px;
+  border: 0.4px solid var(--border);
+  background: var(--general-background);
+}
+
+.input-box:hover {
+  background: var(--white-hover);
+}
+
+.input-box:focus-within {
+  box-shadow: var(--ring) var(--focus-ring);
+}
+
+.input-box.is-error {
+  box-shadow: var(--ring) var(--focus-ring-error);
+}
+
+.input-box:has(input:disabled) {
+  opacity: 0.5;
 }
 
 input {
-  width: 100%;
   box-sizing: border-box;
-  padding: 6px;
-  margin-bottom: 8px;
+  width: 229px;
+  height: 80px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--foreground);
+  font-family: var(--font-stylish);
+  font-size: 80px;
+  letter-spacing: -1.6px;
+  line-height: 1;
+  text-align: right;
+  text-overflow: ellipsis;
+  appearance: textfield;
 }
 
+input::-webkit-inner-spin-button,
+input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+input::placeholder {
+  color: var(--foreground-muted);
+}
+
+.prefix {
+  color: var(--foreground);
+  font-family: var(--font-stylish);
+  font-size: 80px;
+  letter-spacing: -1.6px;
+  line-height: 1;
+}
+
+/* Helper text: hidden while empty (like the Figma token set to false), so it takes no space until a message appears.
+   MDN: https://developer.mozilla.org/en-US/docs/Web/CSS/:empty */
+.helper:empty {
+  display: none;
+}
+
+.helper {
+  height: 12px;
+  margin: 10px 0 0;
+  color: var(--foreground);
+  font-size: 12px;
+  letter-spacing: -0.24px;
+  line-height: 1;
+}
+
+.helper.is-warning {
+  color: var(--warning-foreground);
+}
+
+/* Button */
 button {
-  width: 100%;
-  padding: 8px;
+  padding: 14px 20px;
+  border: 0.4px solid var(--border);
+  background: var(--primary);
+  color: var(--foreground);
+  font-family: var(--font-general);
+  font-size: 16px;
+  letter-spacing: -0.32px;
+  line-height: 1;
   cursor: pointer;
 }
 
-#status {
-  margin: 8px 0 0;
-  font-size: 12px;
-  min-height: 1em;
+button:hover {
+  background: var(--primary-hover);
+}
+
+button:focus-visible {
+  outline: 0;
+  box-shadow: var(--ring) var(--focus-ring);
+}
+
+button.is-error {
+  box-shadow: var(--ring) var(--focus-ring-error);
+}
+
+button:disabled {
+  background: var(--primary-disable);
+  opacity: 0.5;
+  cursor: default;
 }
