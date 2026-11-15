@@ -51,7 +51,7 @@
 }
 
 body {
-  width: 360px;
+  width: 348.6px;
   margin: 0;
   background: var(--general-background);
   font-family: var(--definition-font-general);
@@ -114,7 +114,7 @@ body {
 /* Radio group ("Radio option" in Figma): a one-column grid, centered, labels left-aligned. */
 .radio-group {
   display: grid;
-  grid-template-columns: 312px;   /* fixed width from Figma, so the helper texts wrap at the same edge */
+  grid-template-columns: 276px;   /* fixed width from Figma, so the helper texts wrap at the same edge */
   justify-content: center;
   align-self: stretch;
   gap: 16px;
@@ -232,11 +232,6 @@ body {
 
 .radio-button:has(input:disabled) {
   cursor: default;
-}
-
-/* Wage screen: Figma's slot is 327.8px wide, so the side padding is (360 - 327.8) / 2 */
-.wage-setting {
-  padding-inline: 16.1px;
 }
 
 /* Wage title group ("Container" in Figma): the decoration, then the Content label 16px below */
