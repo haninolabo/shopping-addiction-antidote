@@ -1,7 +1,6 @@
-/* Injected into shopping pages. Synced from the Figma message frame ("Frame 100"). */
+/* Injected into Amazon pages: the price badges and the runaway buttons. */
 
-/* The font lives in the extension, so the page needs the extension's own address.
-   Docs: https://developer.chrome.com/docs/extensions/reference/manifest/web-accessible-resources */
+/* The font lives in the extension, so the page needs the extension's own address. */
 @font-face {
   font-family: "Instrument Serif";
   src: url("chrome-extension://__MSG_@@extension_id__/fonts/InstrumentSerif-latin.woff2") format("woff2");
@@ -71,10 +70,9 @@
   text-underline-position: from-font;
 }
 
-/* Short version for small boxes (Figma "Frame 107"): the same two boxes, but tiny. 14px text, thin 0.6px borders, no lead-in or ending. */
+/* Short version for small boxes: 14px text, thin borders, no lead-in or ending. */
 .actual-price-mess--compact {
   --msg-size: 14px;
-  /* 4px of space under each one so two stacked prices do not touch. !important in case Amazon's own CSS zeroes the margin. */
   margin: 0 0 4px !important;
   padding: 4px;
   border-width: 0.6px;
@@ -98,3 +96,20 @@
 .actual-price-mess--compact .msg-tail {
   display: none;
 }
+
+ .runaway-button {
+    position: fixed !important;
+    z-index: 2147483647 !important;
+    margin: 0 !important;      /* Amazon's margin would push it off the left/top we set */
+    /* No CSS transition: GSAP animates the transform, and a transition would fight it. */
+    overflow: visible !important;
+  }
+
+  .clone-runaway-text {
+    position: absolute !important;
+    pointer-events: none;
+    z-index: 2147483000;
+    margin: 0 !important;
+    width: auto !important;
+    transition: none !important;
+  }

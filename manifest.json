@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "nothing worse than a broke addict",
-  "version": "0.1.0",
+  "name": "shopping addiction antidote",
+  "version": "1.0.0",
   "description": "statements about shopping, addiction and lack of self",
   "permissions": ["storage"],
   "action": {
@@ -9,15 +9,15 @@
   },
   "content_scripts": [
     {
-      "matches": ["*://*.amazon.co.jp/*", "*://*.oliveyoung.com/*"],
-      "js": ["content.js"],
+      "matches": ["*://*.amazon.co.jp/*"],
+      "js": ["lib/gsap.min.js", "content.js", "runaway.js"],
       "css": ["styles.css"]
     }
   ],
   "web_accessible_resources": [
     {
       "resources": ["fonts/InstrumentSerif-latin.woff2"],
-      "matches": ["*://*.amazon.co.jp/*", "*://*.oliveyoung.com/*"]
-    }
+      "matches": ["*://*.amazon.co.jp/*"]
+    } 
   ]
 }
