@@ -1,4 +1,5 @@
-/* Synced from the Figma "shopping-addiction-antidote" frame (Dialog, Input field, Button, Helper text). Updated Oct 14. */
+/* Synced from the Figma design system (node 293:183) and screen flow (node 293:184).
+   Naming follows Figma*/
 
 @font-face {
   font-family: "Instrument Sans";
@@ -15,31 +16,46 @@
 }
 
 :root {
+  /* colors */
+  --white: #ffffff;
   --general-background: #ffffff;
-  --white-hover: rgba(249, 249, 249, 0.92);
-  --foreground: #676372;
-  --foreground-muted: #cbcdcb;
-  --border: #676372;
+  --general-background-hover: rgba(249, 249, 249, 0.92);
+  --general-foreground: #676372;
+  --general-foreground-muted: #cbcdcb;
+  --general-foreground-subtle: #9692a0; /* spelled "forground-subtle" in Figma */
+  --general-border: #676372;
+  --general-warning-foreground: #e19404;
   --primary: #fbfe54;
   --primary-hover: #f9fa75;
   --primary-disable: #e1e401;
   --accent: #d2d3ff;
   --accent-foreground: #333333;
-  --warning-foreground: #e19404;
   --focus-ring: rgba(210, 211, 255, 0.6);
   --focus-ring-error: #fcd2d1;
+  /* effects: Figma "Focus ring" and "Error ring" (blur 3, spread 4) */
+  --effect-focus-ring: 0 0 3px 4px var(--focus-ring);
+  --effect-error-ring: 0 0 3px 4px var(--focus-ring-error);
+  /* shape and state */
   --radius-none: 0;
-  --ring: 0 0 4px 6px;
-  --font-general: "Instrument Sans", system-ui, sans-serif;
-  --font-stylish: "Instrument Serif", Georgia, serif;
+  --radius-round: 9999px;
+  --opacity-disable: 0.5;
+  /* type */
+  --definition-font-general: "Instrument Sans", system-ui, sans-serif;
+  --definition-font-stylish: "Instrument Serif", Georgia, serif;
+  --button-large: 16px;
+  --helper-base: 12px;
+  --input-extra-large: 80px;
+  --content-radio-button-font-size: 16px;
+  --decoration-base-font-size: 16px;
+  --decoration-highlight-font-size: 20px; /* spelled "hightlight" in Figma */
 }
 
 body {
   width: 360px;
   margin: 0;
   background: var(--general-background);
-  font-family: var(--font-general);
-  color: var(--foreground);
+  font-family: var(--definition-font-general);
+  color: var(--general-foreground);
 }
 
 .visually-hidden {
@@ -54,27 +70,194 @@ body {
   border: 0;
 }
 
-/* Dialog */
+/* Dialog: the shell both screens (landing-screen, wage-setting) sit in. */
 .dialog {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 16px;
-  padding: 12px 15.5px;
-  border: 0.4px solid var(--border);
+  padding: 8px 10px;
+  border: 0.4px solid var(--general-border);
   border-radius: var(--radius-none);
   background: var(--general-background);
 }
 
-/* Collage title: each piece is centered on its Figma frame, then rotated. */
-.collage {
-  position: relative;
-  width: 280.9px;
-  height: 78.4px;
+/* display: flex above would beat the hidden attribute, so say it again here. */
+.dialog[hidden] {
+  display: none;
 }
 
-.collage span {
+/* Title group ("Container" in Figma): title art, then the tagline 4px below. */
+.title-group {
+  width: 308.58px;   /* as wide as the title art, so the tagline wraps at the same edge as in Figma */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Title: one SVG merged from the three hand-lettered words and the outline decoration (glow filters removed). */
+.title {
+  width: 308.58px;
+  height: 112.09px;
+  margin: 0;
+}
+
+.title img {
+  display: block;
+  width: 308.58px;
+  height: 112.09px;
+}
+
+/* Radio group ("Radio option" in Figma): a one-column grid, centered, labels left-aligned. */
+.radio-group {
+  display: grid;
+  grid-template-columns: 312px;   /* fixed width from Figma, so the helper texts wrap at the same edge */
+  justify-content: center;
+  align-self: stretch;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* radio-button (Figma component "❖ radio-button", node 436:2167): a "radio option" row, then an optional Helper text.
+   Figma properties -> code:
+   - state = default | hover | focus | disable  -> :hover, :focus-visible and :disabled on the hidden <input>
+   - isChecked = true | false                   -> :checked on the <input>
+   - hasHelperText = true | false                -> whether the .helper-text span is in the HTML
+   The real <input> is hidden and drives the states below. */
+.radio-button {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+}
+
+/* radio option: the row with the mark and the Content label */
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Helper text (hasHelperText = true): indented 22px (16px mark + 6px gap) so it lines up with the label, and wraps. */
+.radio-button .helper-text {
+  display: block;
+  padding: 0 22px;
+  text-align: left;
+}
+
+/* Landing screen only (not part of the component): a helper shows only while its own radio is checked. */
+.landing-screen .radio-button:not(:has(input:checked)) .helper-text {
+  display: none;
+}
+
+.radio-button input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  opacity: 0;
+}
+
+/* radio-button-mark: the 16px circle. isChecked=true adds the 8px yellow dot. */
+.radio-button-mark {
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 0.4px solid var(--general-border);
+  border-radius: var(--radius-round);
+  background: var(--general-background);
+}
+
+.radio-button input:checked + .radio-button-mark::after {
+  content: "";
+  box-sizing: border-box;
+  width: 8px;
+  height: 8px;
+  border: 0.4px solid var(--general-border);
+  border-radius: var(--radius-round);
+  background: var(--primary);
+}
+
+.radio-button:hover .radio-button-mark {
+  background: var(--general-background-hover);
+}
+
+.radio-button:hover input:checked + .radio-button-mark::after {
+  background: var(--primary-hover);
+}
+
+.radio-button input:focus-visible + .radio-button-mark {
+  box-shadow: var(--effect-focus-ring);
+}
+
+/* state=error (new in the design system): the pink error ring around the mark. Turn it on with .is-error on the label. */
+.radio-button.is-error .radio-button-mark {
+  box-shadow: var(--effect-error-ring);
+}
+
+.radio-button input:disabled + .radio-button-mark {
+  opacity: var(--opacity-disable);
+}
+
+/* Content label */
+.content-label {
+  color: var(--general-foreground);
+  font-size: var(--content-radio-button-font-size);
+  letter-spacing: -0.32px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* The tagline under the title and the line under WAGE are Helper text, full width and left-aligned. */
+.title-group .helper-text,
+.wage-title-group .helper-text {
+  align-self: stretch;
+  text-align: left;
+}
+
+.radio-button input:disabled ~ .content-label {
+  color: var(--general-foreground-muted);
+}
+
+.radio-button:has(input:disabled) {
+  cursor: default;
+}
+
+/* Wage screen: Figma's slot is 327.8px wide, so the side padding is (360 - 327.8) / 2 */
+.wage-setting {
+  padding-inline: 16.1px;
+}
+
+/* Wage title group ("Container" in Figma): the decoration, then the Content label 16px below */
+.wage-title-group {
+  width: 280.87px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Decoration group ("Decoration title" in Figma): each piece is centered on its Figma frame, then rotated.
+   The frame clips the pieces at the top and bottom edge, like in Figma. */
+.decoration-group {
+  position: relative;
+  width: 280.87px;
+  height: 66.41px;
+  overflow: hidden;
+  background: var(--white);
+}
+
+.decoration-group .decoration {
   position: absolute;
   display: flex;
   align-items: center;
@@ -84,69 +267,70 @@ body {
   transform: translate(-50%, -50%) rotate(var(--rotate, 0deg)) skewX(var(--skew, 0deg));
 }
 
-.bubble {
+.decoration--highlight {
   width: 40px;
   height: 40px;
   border-radius: 50%;
   background: radial-gradient(circle at center, #ffffff 0, var(--accent) 19.7px);
-  font-size: 20px;
+  font-size: var(--decoration-highlight-font-size);
   font-weight: 600;
   letter-spacing: -0.4px;
   line-height: 1;
 }
 
-.pill {
+.decoration--base {
   padding: 2px 6px 3px;
   border: 1px solid var(--accent);
   border-radius: 200px;
   background: var(--general-background);
-  font-size: 16px;
+  font-size: var(--decoration-base-font-size);
   letter-spacing: -0.32px;
   line-height: 1;
   white-space: nowrap;
 }
 
-.bubble-w { left: 89.58px;  top: 25.63px; --rotate: -20deg; }
-.bubble-a { left: 122.18px; top: 52.21px; --rotate: 22.84deg; }
-.bubble-g { left: 159.65px; top: 29.68px; --rotate: -25.46deg; }
-.bubble-e { left: 197.93px; top: 46.96px; --rotate: 35.99deg; }
-.pill-your   { left: 24.92px;  top: 22.49px; --rotate: 13.21deg;  --skew: 0.51deg; }
-.pill-hourly { left: 42.37px;  top: 50.53px; --rotate: -18.66deg; --skew: 0.51deg; }
-.pill-after  { left: 237.94px; top: 21.12px; --rotate: -11.75deg; --skew: 0.51deg; }
-.pill-tax    { left: 260.03px; top: 47.75px; --rotate: 15.88deg;  --skew: 0.51deg; }
+.decoration--w { left: 87.77px;  top: 20.53px; --rotate: -20deg; }
+.decoration--a { left: 122.18px; top: 45.32px; --rotate: 22.84deg; }
+.decoration--g { left: 159.65px; top: 22.78px; --rotate: -25.46deg; }
+.decoration--e { left: 197.93px; top: 40.06px; --rotate: 35.99deg; }
+.decoration--your   { left: 24.92px;  top: 15.59px; --rotate: 13.21deg;  --skew: 0.51deg; }
+.decoration--hourly { left: 42.37px;  top: 43.63px; --rotate: -12.34deg; --skew: 0.51deg; }
+.decoration--after  { left: 237.94px; top: 14.22px; --rotate: -11.75deg; --skew: 0.51deg; }
+.decoration--tax    { left: 260.03px; top: 40.85px; --rotate: 15.88deg;  --skew: 0.51deg; }
 
 /* Input field */
-.field {
+.input-field {
   align-self: stretch;
 }
 
-.input-box {
+/* input: the bordered box that holds the Input Content and the prefix */
+.input {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   padding: 16px 24px;
-  border: 0.4px solid var(--border);
-  background: var(--general-background);
+  border: 0.4px solid var(--general-border);
+  background: var(--white);
 }
 
-.input-box:hover {
-  background: var(--white-hover);
+.input:hover {
+  background: var(--general-background-hover);
 }
 
-.input-box:focus-within {
-  box-shadow: var(--ring) var(--focus-ring);
+.input:focus-within {
+  box-shadow: var(--effect-focus-ring);
 }
 
-.input-box.is-error {
-  box-shadow: var(--ring) var(--focus-ring-error);
+.input.is-error {
+  box-shadow: var(--effect-error-ring);
 }
 
-.input-box:has(input:disabled) {
-  opacity: 0.5;
+.input:has(.input-content:disabled) {
+  opacity: var(--opacity-disable);
 }
 
-input {
+.input-content {
   box-sizing: border-box;
   width: 229px;
   height: 80px;
@@ -154,81 +338,130 @@ input {
   border: 0;
   outline: 0;
   background: transparent;
-  color: var(--foreground);
-  font-family: var(--font-stylish);
-  font-size: 80px;
+  color: var(--general-foreground);
+  font-family: var(--definition-font-stylish);
+  font-size: var(--input-extra-large);
   letter-spacing: -1.6px;
   line-height: 1;
   text-align: right;
   text-overflow: ellipsis;
-  appearance: textfield;
 }
 
-input::-webkit-inner-spin-button,
-input::-webkit-outer-spin-button {
-  appearance: none;
-  margin: 0;
-}
-
-input::placeholder {
-  color: var(--foreground-muted);
+.input-content::placeholder {
+  color: var(--general-foreground-muted);
 }
 
 .prefix {
-  color: var(--foreground);
-  font-family: var(--font-stylish);
-  font-size: 80px;
+  color: var(--general-foreground);
+  font-family: var(--definition-font-stylish);
+  font-size: var(--input-extra-large);
   letter-spacing: -1.6px;
   line-height: 1;
 }
 
-/* Helper text: hidden while empty (like the Figma token set to false), so it takes no space until a message appears.
-   MDN: https://developer.mozilla.org/en-US/docs/Web/CSS/:empty */
-.helper:empty {
+/* Helper text: hidden while empty, so it takes no space until a message appears. */
+.helper-text:empty {
   display: none;
 }
 
-.helper {
-  height: 12px;
-  margin: 10px 0 0;
-  color: var(--foreground);
-  font-size: 12px;
+.helper-text {
+  margin: 0;
+  color: var(--general-foreground-subtle);
+  font-size: var(--helper-base);
   letter-spacing: -0.24px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.input-field .helper-text {
+  height: 12px;
+  margin-top: 10px;
+  text-align: left;
+}
+
+.helper-text.is-warning {
+  color: var(--general-warning-foreground);
   line-height: 1;
 }
 
-.helper.is-warning {
-  color: var(--warning-foreground);
-}
-
-/* Button */
-button {
+/* Button: type = primary | outline | round, size = base | sm, state = default | hover | focus | error | disable */
+.button {
+  box-sizing: border-box;
   padding: 14px 20px;
-  border: 0.4px solid var(--border);
+  border: 0.4px solid var(--general-border);
   background: var(--primary);
-  color: var(--foreground);
-  font-family: var(--font-general);
-  font-size: 16px;
+  color: var(--general-foreground);
+  font-family: var(--definition-font-general);
+  font-size: var(--button-large);
   letter-spacing: -0.32px;
   line-height: 1;
   cursor: pointer;
 }
 
-button:hover {
+.button--stretch {
+  align-self: stretch;
+}
+
+.button--primary:hover {
   background: var(--primary-hover);
 }
 
-button:focus-visible {
+.button--outline {
+  background: var(--white);
+}
+
+.button--outline:hover {
+  background: var(--general-background-hover);
+}
+
+/* round + sm: the pill-shaped Back button */
+.button--round {
+  border-radius: var(--radius-round);
+  background: var(--white);
+}
+
+.button--round:hover {
+  background: var(--accent);
+}
+
+.button--sm {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 90px;
+  padding: 2px 10px;
+}
+
+/* Back icon ("icon-arrow-circle-left-solid" in Figma) */
+.back {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.button:focus-visible {
   outline: 0;
-  box-shadow: var(--ring) var(--focus-ring);
+  box-shadow: var(--effect-focus-ring);
 }
 
-button.is-error {
-  box-shadow: var(--ring) var(--focus-ring-error);
+.button.is-error {
+  box-shadow: var(--effect-error-ring);
 }
 
-button:disabled {
-  background: var(--primary-disable);
-  opacity: 0.5;
+.button:disabled {
+  opacity: var(--opacity-disable);
   cursor: default;
+}
+
+.button--primary:disabled {
+  background: var(--primary-disable);
+}
+
+/* button group: Save and Clear side by side */
+.button-group {
+  display: flex;
+  align-self: stretch;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
 }

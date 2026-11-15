@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Button/icon-arrow-circle-left-solid" clip-path="url(#clip0_0_44)">
+<path id="Vector" d="M10 0.833333C15.0626 0.833334 19.1667 4.93739 19.1667 10C19.1667 15.0626 15.0626 19.1667 10 19.1667C4.93739 19.1667 0.833334 15.0626 0.833333 10C0.833334 4.93739 4.93739 0.833333 10 0.833333ZM5.24414 9.41081C4.91871 9.73623 4.91873 10.2638 5.24414 10.5892L8.99414 14.3392L10.1725 13.1608L7.84505 10.8333H14.1667V9.16667H7.84505L10.1725 6.83919L8.99414 5.66081L5.24414 9.41081Z" fill="#676372"/>
+</g>
+<defs>
+<clipPath id="clip0_0_44">
+<rect width="20" height="20" fill="white"/>
+</clipPath>
+</defs>
+</svg>

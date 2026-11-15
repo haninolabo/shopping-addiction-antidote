@@ -6,27 +6,76 @@
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
-    <main class="dialog">
-      <h1 class="visually-hidden">Your hourly wage after tax</h1>
-      <div class="collage" aria-hidden="true">
-        <span class="bubble bubble-w">W</span>
-        <span class="bubble bubble-a">A</span>
-        <span class="bubble bubble-g">G</span>
-        <span class="bubble bubble-e">E</span>
-        <span class="pill pill-your">your</span>
-        <span class="pill pill-hourly">hourly</span>
-        <span class="pill pill-after">after</span>
-        <span class="pill pill-tax">tax</span>
+    <!-- Screen 1: "Landing screen" in Figma. Pick what to play, then press Play. -->
+    <main class="dialog landing-screen" id="landing-screen">
+            <header class="title-group">
+        <h1 class="title"><img src="images/title.svg" alt="shopping addiction antidote" /></h1>
+        <p class="helper-text">a chrome extension for practising mindful consumption</p>
+      </header>
+      <fieldset class="radio-group">
+        <legend class="visually-hidden">What do you want to play?</legend>
+        <label class="radio-button">
+          <span class="radio-option">
+            <input type="radio" name="mode" value="hours" checked />
+            <span class="radio-button-mark"></span>
+            <span class="content-label">show your actual labor cost</span>
+          </span>
+          <span class="helper-text">learn how much a product truly costs your time and effort</span>
+        </label>
+        <label class="radio-button">
+          <span class="radio-option">
+            <input type="radio" name="mode" value="runaway" />
+            <span class="radio-button-mark"></span>
+            <span class="content-label">catch me buy if you can</span>
+          </span>
+          <span class="helper-text">play catch with Add to cart and Buy now buttons, you stand a 0.1% chance of winning</span>
+        </label>
+        <label class="radio-button">
+          <span class="radio-option">
+            <input type="radio" name="mode" value="off" />
+            <span class="radio-button-mark"></span>
+            <span class="content-label">give me back my guilt-free shopping time</span>
+          </span>
+          <span class="helper-text">accept your fate of giving up to the consumerism final boss, or maybe you truly want this product</span>
+        </label>
+      </fieldset>
+      <div class="button-group">
+        <button id="play" class="button button--primary">Play</button>
+        <button id="clear-option" class="button button--outline">Clear option</button>
       </div>
-      <div class="field">
+    </main>
+
+    <!-- Screen 2: "wage-setting" in Figma. Hidden until Play is pressed with the first option. -->
+    <main class="dialog wage-setting" id="wage-setting" hidden>
+      <button id="back" class="button button--round button--sm button--stretch" aria-label="Back to the landing screen">
+        <img class="back" src="images/back-arrow.svg" alt="" />
+      </button>
+      <h1 class="visually-hidden">Your hourly wage after tax</h1>
+      <div class="wage-title-group">
+        <div class="decoration-group" aria-hidden="true">
+          <span class="decoration decoration--highlight decoration--w">W</span>
+          <span class="decoration decoration--highlight decoration--a">A</span>
+          <span class="decoration decoration--highlight decoration--g">G</span>
+          <span class="decoration decoration--highlight decoration--e">E</span>
+          <span class="decoration decoration--base decoration--your">your</span>
+          <span class="decoration decoration--base decoration--hourly">hourly</span>
+          <span class="decoration decoration--base decoration--after">after</span>
+          <span class="decoration decoration--base decoration--tax">tax</span>
+        </div>
+        <p class="helper-text">enter your hourly wage to learn how much a product truly costs your time and effort</p>
+      </div>
+      <div class="input-field">
         <label for="wage" class="visually-hidden">Your hourly wage in yen</label>
-        <div class="input-box">
-          <input id="wage" type="text" inputmode="numeric" placeholder="0" />
+        <div class="input">
+          <input id="wage" class="input-content" type="text" inputmode="numeric" placeholder="0000000" />
           <span class="prefix" aria-hidden="true">¥</span>
         </div>
-        <p id="status" class="helper" aria-live="polite"></p>
+        <p id="status" class="helper-text" aria-live="polite"></p>
       </div>
-      <button id="save">Save</button>
+      <div class="button-group">
+        <button id="save" class="button button--primary">Save</button>
+        <button id="clear" class="button button--outline">Clear value</button>
+      </div>
     </main>
     <script src="popup.js"></script>
   </body>
